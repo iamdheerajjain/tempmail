@@ -1,9 +1,9 @@
 import { randomBytes } from 'node:crypto';
 import { Controller, Cookies, Get, Headers, HttpCode, Inject, Post, Query, Res } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
 import type { StatusResponse } from '@temp-inbox/shared';
 import type { CookieOptions, Response } from 'express';
 import { OpenedByGoogle } from '../common/local-only.guard.js';
+import { RateLimit } from '../common/rate-limit.guard.js';
 import { APP_CONFIG, type AppConfig, resolveOrigin } from '../config.js';
 import { GoogleAuthService } from './google-auth.service.js';
 import { MessagesService } from './messages.service.js';
@@ -32,7 +32,7 @@ export class GoogleController {
   }
 
   @Get('google/connect')
-  @Throttle({ default: { ttl: 60_000, limit: 10 } })
+  @RateLimit(10, 60_000)
   connect(@Headers('host') host: string, @Res() response: Response): void {
     const origin = resolveOrigin(host, this.config);
     const encodedOrigin = Buffer.from(origin, 'utf8').toString('base64url');
