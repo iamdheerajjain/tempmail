@@ -1,8 +1,8 @@
 import type { ConnectionState } from '@temp-inbox/shared';
 import { useState } from 'react';
-import { useLastCheck } from '../inbox/useInbox';
+import { useLastCheck, useRefreshMessages } from '../inbox/useInbox';
 import { formatFullDateTime, formatRelativeTime } from '../shared/formatTime';
-import { AlertCircleIcon, EnvelopeIcon } from '../shared/Icons';
+import { AlertCircleIcon, EnvelopeIcon, RefreshIcon } from '../shared/Icons';
 import { useDisconnect } from './useConnection';
 
 interface ConnectionBarProps {
@@ -15,6 +15,7 @@ export function ConnectionBar({ connection, emailAddress, now }: ConnectionBarPr
   const [confirming, setConfirming] = useState(false);
   const disconnect = useDisconnect();
   const { data: checkedAt } = useLastCheck();
+  const { isFetching, refresh } = useRefreshMessages();
   const isConnected = connection === 'connected';
 
   return (
@@ -78,13 +79,27 @@ export function ConnectionBar({ connection, emailAddress, now }: ConnectionBarPr
               </div>
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={() => setConfirming(true)}
-              className="pressable hairline inline-flex h-9 items-center rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8"
-            >
-              Disconnect
-            </button>
+            <>
+              {isConnected && (
+                <button
+                  type="button"
+                  onClick={refresh}
+                  disabled={isFetching}
+                  aria-label="Refresh inbox"
+                  title="Refresh inbox"
+                  className="pressable hairline inline-flex size-9 items-center justify-center rounded-lg border border-input bg-secondary text-secondary-foreground transition-[background-color,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.97] active:duration-75 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-8"
+                >
+                  <RefreshIcon className={`size-4 ${isFetching ? 'animate-spin' : ''}`} />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setConfirming(true)}
+                className="pressable hairline inline-flex h-9 items-center rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8"
+              >
+                Disconnect
+              </button>
+            </>
           )}
         </div>
       </div>

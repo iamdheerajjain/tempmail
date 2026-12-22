@@ -4,7 +4,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { NextFunction, Request, Response } from 'express';
 import { AppModule } from './app.module.js';
 import { ApiExceptionFilter } from './common/api-exception.filter.js';
-import { SECURITY_HEADERS } from './common/security-headers.js';
+import { createSecurityHeaders } from './common/security-headers.js';
 import { APP_CONFIG, type AppConfig, WEB_BUILD_DIR } from './config.js';
 import { sessionStorage } from './mailbox/session-context.js';
 import { decryptTokenCookie, readCookieValue, SESSION_COOKIE } from './mailbox/token-cookie.js';
@@ -15,7 +15,7 @@ export async function createApp(): Promise<NestExpressApplication> {
   const config = app.get<AppConfig>(APP_CONFIG);
 
   // Keep these two first, so they also cover static files and errors.
-  app.useSecurityHeaders(SECURITY_HEADERS);
+  app.useSecurityHeaders(createSecurityHeaders(config.IS_VERCEL));
   app.enableCsrfProtection();
   // Never call app.enableCors(). While it is off, browsers do not let other sites read any response.
 

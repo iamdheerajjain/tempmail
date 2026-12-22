@@ -5,17 +5,19 @@ import type { SecurityHeadersOptions } from '@nestjs/common';
  * The email frame inherits this policy on top of its own stricter one, so it has to allow what emails need:
  * their own styles, and HTTPS images for when the user asks for them.
  */
-export const SECURITY_HEADERS: SecurityHeadersOptions = {
-  contentSecurityPolicy: {
-    directives: {
-      fontSrc: ["'self'", 'data:'],
-      frameAncestors: "'none'",
-      imgSrc: ["'self'", 'data:', 'https:'],
-      styleSrc: ["'self'", "'unsafe-inline'"],
-      // The app runs on plain http://localhost, so there is no HTTPS to upgrade to.
-      upgradeInsecureRequests: null,
+export function createSecurityHeaders(isHttps: boolean): SecurityHeadersOptions {
+  return {
+    contentSecurityPolicy: {
+      directives: {
+        fontSrc: ["'self'", 'data:'],
+        frameAncestors: "'none'",
+        imgSrc: ["'self'", 'data:', 'https:'],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        // Keep plain http://localhost working locally; upgrade requests on HTTPS deployments.
+        upgradeInsecureRequests: isHttps ? [] : null,
+      },
     },
-  },
-  strictTransportSecurity: false,
-  xFrameOptions: { action: 'deny' },
-};
+    strictTransportSecurity: isHttps ? { maxAge: 31_536_000, includeSubDomains: true } : false,
+    xFrameOptions: { action: 'deny' },
+  };
+}

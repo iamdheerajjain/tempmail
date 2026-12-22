@@ -3,7 +3,7 @@ import type { MessageDetail, MessagesResponse } from '@temp-inbox/shared';
 import { useEffect } from 'react';
 import { ApiError, apiRequest } from '../api/client';
 
-const POLL_INTERVAL_MS = 5_000;
+const POLL_INTERVAL_MS = 30_000;
 
 const messagesQuery = queryOptions({
   queryKey: ['messages'],
@@ -13,7 +13,7 @@ const messagesQuery = queryOptions({
 });
 
 /**
- * Checks for mail every few seconds. Pass `true` only while the connection state is "connected".
+ * Checks for mail every 30 seconds while the tab is visible. Pass `true` only while connected.
  * The component renders again when an email is added, changed or removed, not on every check.
  * Read only the fields you need, such as `data` and `error`. Copying them all with `...` undoes this.
  */
@@ -22,9 +22,9 @@ export function useMessages(isConnected: boolean) {
   const query = useQuery({
     ...messagesQuery,
     enabled: isConnected,
+    staleTime: 10_000,
     refetchInterval: POLL_INTERVAL_MS,
-    // While waiting for a code, the user is usually on the other site's tab.
-    refetchIntervalInBackground: true,
+    refetchIntervalInBackground: false,
     select: (response) => response.messages,
   });
 
@@ -38,6 +38,16 @@ export function useMessages(isConnected: boolean) {
   }, [query.error, queryClient]);
 
   return query;
+}
+
+/** Triggers an immediate inbox check without subscribing the caller to every message update. */
+export function useRefreshMessages() {
+  const queryClient = useQueryClient();
+  const query = useQuery({ ...messagesQuery, enabled: false, select: () => null });
+  return {
+    isFetching: query.isFetching,
+    refresh: () => void queryClient.invalidateQueries({ queryKey: ['messages'] }),
+  };
 }
 
 /** The time of the last check. It changes on every check, so only use it in ConnectionBar. */

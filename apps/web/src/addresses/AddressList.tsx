@@ -40,7 +40,7 @@ export function AddressList({
   busyAddress = null,
 }: AddressListProps) {
   const [showExpired, setShowExpired] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(true);
 
   const active = addresses.filter((item) => item.expiresAt === null || new Date(item.expiresAt).getTime() > now);
   const expired = addresses.filter((item) => item.expiresAt !== null && new Date(item.expiresAt).getTime() <= now);

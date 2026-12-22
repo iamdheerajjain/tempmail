@@ -2,7 +2,7 @@ import type { StatusResponse } from '@temp-inbox/shared';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { AddressGenerator } from './addresses/AddressGenerator';
 import { AddressList, type Selection } from './addresses/AddressList';
-import { removeAddress, setExpiry, useAddresses } from './addresses/addressStore';
+import { pruneExpiredAddresses, removeAddress, setExpiry, useAddresses } from './addresses/addressStore';
 import { useBlockAddress, useBlockedAddresses, useUnblockAddress } from './addresses/useBlockedAddresses';
 import { ConnectionBar } from './connection/ConnectionBar';
 import { useStatus } from './connection/useConnection';
@@ -138,6 +138,10 @@ function Workspace({ status, now }: WorkspaceProps) {
       setBusyAddress(null);
     }
   }
+
+  useEffect(() => {
+    pruneExpiredAddresses();
+  }, []);
 
   useEffect(() => {
     function handleVisibility() {

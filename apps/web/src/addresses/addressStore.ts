@@ -16,6 +16,7 @@ export interface SavedAddress {
 }
 
 const STORAGE_KEY = 'temp-inbox.addresses.v1';
+const EXPIRED_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 const listeners = new Set<() => void>();
 let lastRead: { raw: string | null; addresses: SavedAddress[] } = { raw: null, addresses: [] };
 
@@ -55,8 +56,22 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
+function keepRecent(addresses: SavedAddress[], nowMs: number): SavedAddress[] {
+  return addresses.filter((item) => {
+    if (item.expiresAt === null) return true;
+    return nowMs - new Date(item.expiresAt).getTime() <= EXPIRED_RETENTION_MS;
+  });
+}
+
+/** Removes addresses that have been expired for more than 30 days. */
+export function pruneExpiredAddresses(nowMs = Date.now()): void {
+  const current = getAddresses();
+  const kept = keepRecent(current, nowMs);
+  if (kept.length !== current.length) save(kept);
+}
+
 export function addAddress(address: SavedAddress): void {
-  save([address, ...getAddresses()]);
+  save([address, ...keepRecent(getAddresses(), Date.now())]);
 }
 
 export function removeAddress(address: string): void {
