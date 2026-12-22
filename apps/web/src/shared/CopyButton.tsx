@@ -37,7 +37,7 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`pressable hairline inline-flex h-8 items-center gap-2 rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${className}`}
+      className={`pressable hairline inline-flex h-10 items-center gap-2 rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8 ${className}`}
     >
       {copied ? (
         <CheckIcon className="size-4 shrink-0 text-[#16a34a] dark:text-[#4cc38a]" />

@@ -19,7 +19,7 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Search"
-          className="hairline h-9 w-full rounded-lg border border-input bg-muted pr-3 pl-9 text-sm text-foreground transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] placeholder:text-muted-foreground hover:border-foreground/25 focus-visible:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="hairline h-10 w-full rounded-lg border border-input bg-muted pr-3 pl-9 text-base text-foreground transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] placeholder:text-muted-foreground hover:border-foreground/25 focus-visible:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-9 sm:text-sm"
         />
       </div>
     </div>

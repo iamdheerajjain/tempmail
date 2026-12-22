@@ -67,6 +67,14 @@ function Workspace({ status, now }: WorkspaceProps) {
 
   const seenIdsRef = useRef<Set<string> | null>(null);
   const unreadRef = useRef(0);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!openMessageId) return;
+    if (window.matchMedia('(min-width: 768px)').matches) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    contentRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }, [openMessageId]);
 
   useEffect(() => {
     if (!hasOwnDomain) return;
@@ -190,7 +198,7 @@ function Workspace({ status, now }: WorkspaceProps) {
         : (groups.byAddress.get(selected) ?? []);
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-4 px-4 py-4 sm:px-6 md:flex md:min-h-0 md:flex-1 md:flex-col md:overflow-hidden">
+    <main className="mx-auto w-full max-w-6xl space-y-4 px-[max(1rem,env(safe-area-inset-left))] pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 desktop:flex desktop:min-h-0 desktop:flex-1 desktop:flex-col desktop:overflow-hidden desktop:pb-4">
       <div aria-live="polite" className="sr-only">
         {announcement}
       </div>
@@ -235,7 +243,7 @@ function Workspace({ status, now }: WorkspaceProps) {
         />
       </div>
 
-      <div className="grid items-start gap-4 md:min-h-0 md:flex-1 md:grid-cols-[17rem_minmax(0,1fr)] md:items-stretch md:overflow-hidden">
+      <div className="grid items-start gap-4 md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)] desktop:min-h-0 desktop:flex-1 desktop:items-stretch desktop:overflow-hidden">
         <AddressList
           addresses={filteredAddresses}
           byAddress={groups.byAddress}
@@ -256,7 +264,10 @@ function Workspace({ status, now }: WorkspaceProps) {
           busyAddress={busyAddress}
         />
 
-        <div className="min-w-0 md:flex md:min-h-0 md:flex-col md:overflow-hidden">
+        <div
+          ref={contentRef}
+          className="min-w-0 scroll-mt-16 desktop:flex desktop:min-h-0 desktop:flex-col desktop:overflow-hidden"
+        >
           {openMessageId ? (
             <Suspense
               fallback={
@@ -332,7 +343,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-dvh bg-background text-foreground md:flex md:h-dvh md:flex-col md:overflow-hidden">
+    <div className="min-h-dvh bg-background text-foreground desktop:flex desktop:h-dvh desktop:flex-col desktop:overflow-hidden">
       <ConnectionBar connection={data.connection} emailAddress={data.emailAddress} now={now} />
       <Workspace status={data} now={now} />
     </div>

@@ -16,12 +16,12 @@ export function MessageView({ messageId, onBack }: MessageViewProps) {
   const [showImages, setShowImages] = useState(false);
 
   return (
-    <section className="hairline animate-[enter_200ms_cubic-bezier(0.22,1,0.36,1)_both] rounded-xl border border-border bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-5 md:flex md:h-full md:min-h-0 md:flex-col md:overflow-hidden dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
+    <section className="hairline animate-[enter_200ms_cubic-bezier(0.22,1,0.36,1)_both] rounded-xl border border-border bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-5 desktop:flex desktop:h-full desktop:min-h-0 desktop:flex-col desktop:overflow-hidden dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 sm:gap-3">
         <button
           type="button"
           onClick={onBack}
-          className="pressable hairline inline-flex h-8 items-center gap-2 rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="pressable hairline inline-flex h-10 items-center gap-2 rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8"
         >
           <ArrowLeftIcon className="size-4 shrink-0 text-muted-foreground" />
           <span>Back</span>
@@ -33,7 +33,7 @@ export function MessageView({ messageId, onBack }: MessageViewProps) {
               <button
                 type="button"
                 onClick={() => setShowImages(true)}
-                className="pressable hairline inline-flex h-8 items-center gap-2 rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,transform] duration-150 hover:bg-accent active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="pressable hairline inline-flex h-10 items-center gap-2 rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,transform] duration-150 hover:bg-accent active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8"
               >
                 <ImageIcon className="size-4 shrink-0 text-muted-foreground" />
                 <span>Load images</span>
@@ -42,7 +42,7 @@ export function MessageView({ messageId, onBack }: MessageViewProps) {
             <button
               type="button"
               onClick={() => setViewMode((mode) => (mode === 'html' ? 'text' : 'html'))}
-              className="pressable hairline inline-flex h-8 items-center gap-2 rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,transform] duration-150 hover:bg-accent active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="pressable hairline inline-flex h-10 items-center gap-2 rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,transform] duration-150 hover:bg-accent active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8"
             >
               <FileTextIcon className="size-4 shrink-0 text-muted-foreground" />
               <span>{viewMode === 'html' ? 'Plain text' : 'HTML'}</span>
@@ -68,7 +68,7 @@ export function MessageView({ messageId, onBack }: MessageViewProps) {
       )}
 
       {data && (
-        <div className="mt-4 space-y-4 md:flex md:min-h-0 md:flex-1 md:flex-col md:space-y-3">
+        <div className="mt-4 space-y-4 desktop:flex desktop:min-h-0 desktop:flex-1 desktop:flex-col desktop:space-y-3">
           <div className="hairline shrink-0 border-b border-border pb-3">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-lg leading-snug font-medium tracking-[-0.01em] text-foreground">
@@ -82,14 +82,14 @@ export function MessageView({ messageId, onBack }: MessageViewProps) {
             </div>
             <dl className="mt-3 grid grid-cols-[3rem_minmax(0,1fr)] gap-x-2 gap-y-1 text-xs leading-5">
               <dt className="text-muted-foreground">From</dt>
-              <dd className="min-w-0 truncate text-muted-foreground">
+              <dd className="min-w-0 break-all text-muted-foreground sm:truncate sm:break-normal">
                 <span className="font-medium text-foreground">{data.from.name}</span>{' '}
                 <span className="font-mono">&lt;{data.from.address}&gt;</span>
               </dd>
               {data.recipients.length > 0 && (
                 <>
                   <dt className="text-muted-foreground">To</dt>
-                  <dd className="min-w-0 truncate font-mono text-muted-foreground">
+                  <dd className="min-w-0 break-all font-mono text-muted-foreground sm:truncate sm:break-normal">
                     {data.recipients.join(', ')}
                   </dd>
                 </>
@@ -105,7 +105,7 @@ export function MessageView({ messageId, onBack }: MessageViewProps) {
             <div className="hairline flex shrink-0 flex-wrap items-center gap-3 rounded-lg border border-border bg-muted p-3">
               {data.code && (
                 <div className="flex items-center gap-2">
-                  <span className="hairline inline-flex h-8 items-center rounded-md border border-input bg-card px-3 font-mono text-sm font-medium tracking-[0.08em] tabular-nums text-foreground">
+                  <span className="hairline inline-flex h-10 items-center rounded-md border border-input bg-card px-3 font-mono text-sm font-medium tracking-[0.08em] tabular-nums text-foreground sm:h-8">
                     {data.code}
                   </span>
                   <CopyButton text={data.code} label="Copy code" />
@@ -117,7 +117,7 @@ export function MessageView({ messageId, onBack }: MessageViewProps) {
                     href={data.link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pressable inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    className="pressable inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8"
                   >
                     <span>{data.link.label}</span>
                     <ExternalLinkIcon className="size-4 shrink-0 opacity-85" />
@@ -140,13 +140,13 @@ export function MessageView({ messageId, onBack }: MessageViewProps) {
           )}
 
           {data.html && viewMode === 'html' ? (
-            <div key="html" className="animate-[enter_160ms_cubic-bezier(0.22,1,0.36,1)_both] md:flex md:min-h-0 md:flex-1 md:flex-col">
+            <div key="html" className="animate-[enter_160ms_cubic-bezier(0.22,1,0.36,1)_both] desktop:flex desktop:min-h-0 desktop:flex-1 desktop:flex-col">
               <EmailFrame html={data.html} showImages={showImages} />
             </div>
           ) : (
             <pre
               key="text"
-              className="hairline max-h-[60vh] animate-[enter_160ms_cubic-bezier(0.22,1,0.36,1)_both] overflow-auto rounded-lg border border-border bg-background p-4 font-sans text-sm leading-6 whitespace-pre-wrap text-foreground selection:bg-primary/25 sm:p-5 md:min-h-0 md:flex-1 md:max-h-none"
+              className="hairline max-h-[65dvh] animate-[enter_160ms_cubic-bezier(0.22,1,0.36,1)_both] overflow-auto rounded-lg border border-border bg-background p-4 font-sans text-sm leading-6 whitespace-pre-wrap text-foreground selection:bg-primary/25 sm:p-5 desktop:max-h-none desktop:min-h-0 desktop:flex-1"
             >
               {data.text}
             </pre>

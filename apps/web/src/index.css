@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant desktop (@media (min-width: 768px) and (min-height: 640px));
+
 :root {
   --background: #fafaf9;
   --foreground: #1c1c1a;
