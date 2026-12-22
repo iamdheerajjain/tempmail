@@ -123,7 +123,7 @@ Expired own-domain addresses are automatically blocked via Cloudflare rules and 
 
 ## Deploying to Vercel (Frontend + Backend)
 
-Temp Inbox includes [vercel.json](vercel.json) and a serverless entrypoint in [api/index.ts](api/index.ts) to host both the React frontend and NestJS API in a single Vercel project:
+Temp Inbox includes a multi-service [vercel.json](vercel.json) (`web` + `api`) to host both the React frontend and NestJS API in a single Vercel project:
 
 1. Push the repository to GitHub, GitLab, or Bitbucket.
 2. Import the repository in Vercel (build settings are picked up automatically from `vercel.json`).
