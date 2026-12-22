@@ -95,18 +95,18 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
   }
 
   return (
-    <section className="hairline rounded-xl border border-zinc-950/8 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-5 dark:border-white/8 dark:bg-[#19191b] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+    <section className="hairline rounded-xl border border-border bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5 sm:py-4 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-sm font-medium text-[#171717] dark:text-[#ededed]">New address</h2>
+        <h2 className="text-sm font-medium text-card-foreground">New address</h2>
 
-        <fieldset className="hairline inline-flex items-center gap-1 rounded-lg border border-zinc-950/8 bg-[#f4f4f5] p-1 dark:border-white/8 dark:bg-[#232325]">
+        <fieldset className="hairline inline-flex h-9 items-center gap-1 rounded-lg border border-border bg-muted p-1">
           <legend className="sr-only">Address type</legend>
           {canUseDots && (
             <label
-              className={`pressable cursor-pointer rounded-md px-3 py-1 text-xs font-medium tracking-[0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-600 ${
+              className={`pressable inline-flex h-7 cursor-pointer items-center justify-center rounded px-3 text-xs font-medium tracking-[0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${
                 effectiveType === 'dots'
-                  ? 'bg-white text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#19191b] dark:text-[#ededed] dark:shadow-none'
-                  : 'text-[#525252] hover:text-[#171717] dark:text-[#a1a1a6] dark:hover:text-[#ededed]'
+                  ? 'bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <input
@@ -121,10 +121,10 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
             </label>
           )}
           <label
-            className={`pressable cursor-pointer rounded-md px-3 py-1 text-xs font-medium tracking-[0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-600 ${
+            className={`pressable inline-flex h-7 cursor-pointer items-center justify-center rounded px-3 text-xs font-medium tracking-[0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${
               effectiveType === 'tag'
-                ? 'bg-white text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#19191b] dark:text-[#ededed] dark:shadow-none'
-                : 'text-[#525252] hover:text-[#171717] dark:text-[#a1a1a6] dark:hover:text-[#ededed]'
+                ? 'bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <input
@@ -139,10 +139,10 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
           </label>
           {ownDomain && (
             <label
-              className={`pressable cursor-pointer rounded-md px-3 py-1 text-xs font-medium tracking-[0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-600 ${
+              className={`pressable inline-flex h-7 cursor-pointer items-center justify-center rounded px-3 text-xs font-medium tracking-[0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${
                 effectiveType === 'domain'
-                  ? 'bg-white text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#19191b] dark:text-[#ededed] dark:shadow-none'
-                  : 'text-[#525252] hover:text-[#171717] dark:text-[#a1a1a6] dark:hover:text-[#ededed]'
+                  ? 'bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <input
@@ -159,9 +159,9 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
         </fieldset>
       </div>
 
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
-          <label htmlFor="address-for" className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">
+          <label htmlFor="address-for" className="block text-xs font-medium text-muted-foreground">
             For
           </label>
           <input
@@ -170,19 +170,19 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             placeholder="Netflix"
-            className="hairline mt-1.5 h-9 w-full rounded-lg border border-zinc-950/10 bg-[#f4f4f5] px-3 text-sm text-[#171717] transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] placeholder:text-[#737373] hover:border-zinc-950/20 focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/10 dark:bg-[#232325] dark:text-[#ededed] dark:placeholder:text-[#85858b] dark:hover:border-white/20 dark:focus-visible:bg-[#19191b]"
+            className="hairline mt-1 h-9 w-full rounded-lg border border-input bg-muted px-3 text-sm text-foreground transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] placeholder:text-muted-foreground hover:border-foreground/25 focus-visible:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           />
         </div>
 
         <div className="w-full sm:w-36">
-          <label htmlFor="address-expiry" className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6]">
+          <label htmlFor="address-expiry" className="block text-xs font-medium text-muted-foreground">
             Keep for
           </label>
           <select
             id="address-expiry"
             value={expiry}
             onChange={(e) => setExpiry(e.target.value as (typeof EXPIRY_OPTIONS)[number]['value'])}
-            className="hairline mt-1.5 h-9 w-full rounded-lg border border-zinc-950/10 bg-[#f4f4f5] px-3 text-sm text-[#171717] transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-zinc-950/20 focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/10 dark:bg-[#232325] dark:text-[#ededed] dark:hover:border-white/20 dark:focus-visible:bg-[#19191b]"
+            className="hairline mt-1 h-9 w-full rounded-lg border border-input bg-muted px-3 text-sm text-foreground transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground/25 focus-visible:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {EXPIRY_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -195,7 +195,7 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
         <button
           type="button"
           onClick={handleGenerate}
-          className="pressable inline-flex h-9 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-blue-700 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
+          className="pressable inline-flex h-9 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-95 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:w-48"
         >
           {justCopied ? <CheckIcon className="size-4 shrink-0" /> : <PlusIcon className="size-4 shrink-0" />}
           <span>{justCopied ? 'Copied' : 'Generate and copy'}</span>
@@ -203,13 +203,13 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 animate-[enter_180ms_cubic-bezier(0.22,1,0.36,1)_both] text-sm text-[#dc2626] dark:text-[#e5484d]">
+        <p role="alert" className="mt-3 animate-[enter_180ms_cubic-bezier(0.22,1,0.36,1)_both] text-sm text-destructive">
           {error}
         </p>
       )}
 
       {manualCopyAddress && (
-        <div className="mt-3 flex animate-[enter_180ms_cubic-bezier(0.22,1,0.36,1)_both] flex-wrap items-center gap-2 text-sm text-[#525252] dark:text-[#a1a1a6]">
+        <div className="mt-3 flex animate-[enter_180ms_cubic-bezier(0.22,1,0.36,1)_both] flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span>Press Ctrl+C or Cmd+C to copy it:</span>
           <input
             ref={manualInputRef}
@@ -218,7 +218,7 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
             aria-label="Generated address"
             value={manualCopyAddress}
             onFocus={(e) => e.currentTarget.select()}
-            className="hairline rounded-md border border-zinc-950/10 bg-[#f4f4f5] px-2.5 py-1 font-mono text-xs text-[#171717] dark:border-white/10 dark:bg-[#232325] dark:text-[#ededed]"
+            className="hairline rounded-md border border-input bg-muted px-2.5 py-1 font-mono text-xs text-foreground"
           />
         </div>
       )}

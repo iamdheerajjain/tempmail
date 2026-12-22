@@ -27,11 +27,11 @@ function useNow(): number {
 
 function LoadingScreen({ label }: { label: string }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#fafafa] px-6 text-[#171717] dark:bg-[#141415] dark:text-[#ededed]">
-      <div className="flex items-center gap-3 text-sm leading-5 text-[#525252] dark:text-[#a1a1a6]">
+    <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
+      <div className="flex items-center gap-3 text-sm leading-5 text-muted-foreground">
         <span
           aria-hidden="true"
-          className="inline-block size-4 animate-spin rounded-full border-2 border-zinc-300 border-t-blue-600 dark:border-zinc-700 dark:border-t-blue-500"
+          className="inline-block size-4 animate-spin rounded-full border-2 border-input border-t-primary"
         />
         <span>{label}</span>
       </div>
@@ -190,7 +190,7 @@ function Workspace({ status, now }: WorkspaceProps) {
         : (groups.byAddress.get(selected) ?? []);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-5 px-4 py-5 sm:px-6">
+    <main className="mx-auto w-full max-w-6xl space-y-4 px-4 py-4 sm:px-6 md:flex md:min-h-0 md:flex-1 md:flex-col md:overflow-hidden">
       <div aria-live="polite" className="sr-only">
         {announcement}
       </div>
@@ -206,7 +206,7 @@ function Workspace({ status, now }: WorkspaceProps) {
           </div>
           <a
             href="/api/google/connect"
-            className="pressable inline-flex h-8 items-center rounded-lg bg-blue-600 px-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-blue-700 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="pressable inline-flex h-8 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-95 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Connect again
           </a>
@@ -223,17 +223,19 @@ function Workspace({ status, now }: WorkspaceProps) {
         </div>
       )}
 
-      <AddressGenerator
-        emailAddress={emailAddress}
-        ownDomain={status.ownDomain}
-        usedAddresses={mailboxAddresses.map((item) => item.address)}
-        onGenerated={(address) => {
-          setSelected(address);
-          setOpenMessageId(null);
-        }}
-      />
+      <div className="shrink-0">
+        <AddressGenerator
+          emailAddress={emailAddress}
+          ownDomain={status.ownDomain}
+          usedAddresses={mailboxAddresses.map((item) => item.address)}
+          onGenerated={(address) => {
+            setSelected(address);
+            setOpenMessageId(null);
+          }}
+        />
+      </div>
 
-      <div className="grid items-start gap-5 md:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="grid items-start gap-4 md:min-h-0 md:flex-1 md:grid-cols-[17rem_minmax(0,1fr)] md:items-stretch md:overflow-hidden">
         <AddressList
           addresses={filteredAddresses}
           byAddress={groups.byAddress}
@@ -254,14 +256,14 @@ function Workspace({ status, now }: WorkspaceProps) {
           busyAddress={busyAddress}
         />
 
-        <div className="min-w-0">
+        <div className="min-w-0 md:flex md:min-h-0 md:flex-col md:overflow-hidden">
           {openMessageId ? (
             <Suspense
               fallback={
-                <div className="hairline flex items-center gap-3 rounded-xl border border-zinc-950/8 bg-white p-6 text-sm text-[#525252] dark:border-white/8 dark:bg-[#19191b] dark:text-[#a1a1a6]">
+                <div className="hairline flex items-center gap-3 rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
                   <span
                     aria-hidden="true"
-                    className="inline-block size-4 animate-spin rounded-full border-2 border-zinc-300 border-t-blue-600 dark:border-zinc-700 dark:border-t-blue-500"
+                    className="inline-block size-4 animate-spin rounded-full border-2 border-input border-t-primary"
                   />
                   <span>Loading email</span>
                 </div>
@@ -309,7 +311,7 @@ export function App() {
 
   if (error) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#fafafa] px-6 text-[#171717] dark:bg-[#141415] dark:text-[#ededed]">
+      <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
         <div
           role="alert"
           className="flex w-full max-w-md animate-[enter_220ms_cubic-bezier(0.22,1,0.36,1)_both] items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-500/8 p-4 text-sm leading-5 text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200"
@@ -330,7 +332,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-[#171717] dark:bg-[#141415] dark:text-[#ededed]">
+    <div className="min-h-dvh bg-background text-foreground md:flex md:h-dvh md:flex-col md:overflow-hidden">
       <ConnectionBar connection={data.connection} emailAddress={data.emailAddress} now={now} />
       <Workspace status={data} now={now} />
     </div>
