@@ -121,45 +121,9 @@ Expired own-domain addresses are automatically blocked via Cloudflare rules and 
 
 ---
 
-## Deploying to Vercel (Frontend + Backend)
-
-Temp Inbox includes a multi-service [vercel.json](vercel.json) (`web` + `api`) to host both the React frontend and NestJS API in a single Vercel project:
-
-1. Push the repository to GitHub, GitLab, or Bitbucket.
-2. Import the repository in Vercel (build settings are picked up automatically from `vercel.json`).
-3. Add Environment Variables in **Project Settings → Environment Variables**:
-   - `GOOGLE_CLIENT_ID`
-   - `GOOGLE_CLIENT_SECRET`
-   - `SESSION_SECRET` (generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`)
-   - *(Optional)* `PUBLIC_URL` (`https://<your-project>.vercel.app`) and Cloudflare variables if using `OWN_DOMAIN`
-4. **Enable Vercel Deployment Protection**: Under **Project Settings → Deployment Protection**, enable **Vercel Authentication** so only you can access your deployed inbox.
-5. Add `https://<your-project>.vercel.app/api/google/callback` to **Authorized redirect URIs** in Google Cloud Console.
-6. Deploy, open your Vercel URL, and click **Connect Gmail**.
-
----
-
-## Available Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start API (`3000`) and Vite dev server (`5173`) concurrently |
-| `npm run build` | Build web app, verify bundle size (`<= 130 KB` gzipped), and build API |
-| `npm start` | Start the built NestJS server serving the built web app |
-| `npm run typecheck` | Run TypeScript typechecking across `apps/api` and `apps/web` |
-| `npm run lint` | Run `oxlint` across `apps/api` and `apps/web` |
-| `npm test` | Run Vitest suites across `apps/api` and `apps/web` |
-
----
-
 ## Troubleshooting
 
 - **`redirect_uri_mismatch`**: Confirm the Authorized redirect URI in Google Cloud Console matches the exact URL (`http://localhost:3000/api/google/callback` locally, or `https://<your-app>.vercel.app/api/google/callback` on Vercel).
 - **`This API only answers Temp Inbox itself`**: Open the app via `http://localhost:3000` (or `http://localhost:5173` in dev), not `127.0.0.1`.
 - **Waiting for mail indefinitely**: Verify the sender didn't strip `+tag` aliases (check **Other mail**), or check Gmail's Spam folder (surfaced automatically with a `Spam` badge).
 - **`invalid_client`**: Double-check `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then restart the server.
-
----
-
-## License
-
-Licensed under the [MIT License](LICENSE).
