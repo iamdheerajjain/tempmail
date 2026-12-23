@@ -97,9 +97,9 @@ export function AddressList({
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="truncate text-sm leading-5 font-medium">{item.label || item.address}</span>
+                <span className={`truncate text-sm leading-5 ${isSelected ? 'font-semibold' : 'font-medium'}`}>{item.label || item.address}</span>
                 {isBlocked && (
-                  <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs leading-4 font-medium text-muted-foreground">
+                  <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs leading-4 font-semibold text-muted-foreground">
                     Blocked
                   </span>
                 )}
@@ -111,7 +111,7 @@ export function AddressList({
               )}
             </div>
           </div>
-          <span className="shrink-0 font-mono text-xs leading-5 tabular-nums text-muted-foreground">
+          <span className={`shrink-0 font-mono text-xs leading-5 tabular-nums ${isSelected ? 'font-semibold text-primary-ink' : 'text-muted-foreground'}`}>
             {count}
           </span>
         </button>
@@ -167,7 +167,7 @@ export function AddressList({
           ) : (
             <AtSignIcon className="size-4 shrink-0 text-primary-ink" />
           )}
-          <span className="truncate text-sm font-medium text-foreground">{selectedLabel}</span>
+          <span className="truncate text-sm font-semibold text-foreground">{selectedLabel}</span>
         </span>
         <span className="flex shrink-0 items-center gap-2">
           <span className="font-mono text-xs tabular-nums text-muted-foreground">{selectedCount}</span>
@@ -188,10 +188,10 @@ export function AddressList({
               type="button"
               onClick={() => handleSelect('all')}
               aria-current={selected === 'all' ? 'true' : undefined}
-              className={`pressable flex h-11 w-full items-center justify-between gap-2 rounded-lg px-3 text-sm font-medium transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-9 ${
+              className={`pressable flex h-11 w-full items-center justify-between gap-2 rounded-lg px-3 text-sm transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-9 ${
                 selected === 'all'
-                  ? 'bg-primary/12 text-primary-ink'
-                  : 'text-foreground hover:bg-accent'
+                  ? 'bg-primary/12 font-semibold text-primary-ink'
+                  : 'font-medium text-foreground hover:bg-accent'
               }`}
             >
               <span className="flex items-center gap-2">
@@ -202,17 +202,17 @@ export function AddressList({
                 />
                 <span>All mail</span>
               </span>
-              <span className="font-mono text-xs tabular-nums text-muted-foreground">{totalCount}</span>
+              <span className={`font-mono text-xs tabular-nums ${selected === 'all' ? 'font-semibold text-primary-ink' : 'text-muted-foreground'}`}>{totalCount}</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleSelect('other')}
               aria-current={selected === 'other' ? 'true' : undefined}
-              className={`pressable flex h-11 w-full items-center justify-between gap-2 rounded-lg px-3 text-sm font-medium transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-9 ${
+              className={`pressable flex h-11 w-full items-center justify-between gap-2 rounded-lg px-3 text-sm transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-9 ${
                 selected === 'other'
-                  ? 'bg-primary/12 text-primary-ink'
-                  : 'text-foreground hover:bg-accent'
+                  ? 'bg-primary/12 font-semibold text-primary-ink'
+                  : 'font-medium text-foreground hover:bg-accent'
               }`}
             >
               <span className="flex items-center gap-2">
@@ -223,7 +223,7 @@ export function AddressList({
                 />
                 <span>Other mail</span>
               </span>
-              <span className="font-mono text-xs tabular-nums text-muted-foreground">{otherCount}</span>
+              <span className={`font-mono text-xs tabular-nums ${selected === 'other' ? 'font-semibold text-primary-ink' : 'text-muted-foreground'}`}>{otherCount}</span>
             </button>
           </nav>
         </div>
@@ -242,7 +242,7 @@ export function AddressList({
                   type="button"
                   aria-expanded={showExpired}
                   onClick={() => setShowExpired((open) => !open)}
-                  className="pressable flex h-10 w-full items-center justify-between rounded-lg px-3 text-xs font-medium tracking-[0.01em] text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent hover:text-accent-foreground active:scale-[0.98] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-8"
+                  className="pressable flex h-10 w-full items-center justify-between rounded-lg px-3 text-sm font-medium text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent hover:text-accent-foreground active:scale-[0.98] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-8"
                 >
                   <span className="flex items-center gap-2">
                     <ChevronRightIcon

@@ -8,14 +8,14 @@ import type { MessagesService } from './messages.service.js';
 const config: AppConfig = {
   GOOGLE_CLIENT_ID: 'client-id',
   GOOGLE_CLIENT_SECRET: 'client-secret',
-  PORT: 3000,
+  PORT: 7000,
   OWN_DOMAIN: undefined,
   CLOUDFLARE_ZONE_ID: undefined,
   CLOUDFLARE_API_TOKEN: undefined,
   PUBLIC_URL: undefined,
   SESSION_SECRET: undefined,
   IS_VERCEL: false,
-  ALLOWED_HOSTS: ['localhost:3000', 'localhost:5173'],
+  ALLOWED_HOSTS: ['localhost:7000', 'localhost:5174'],
 };
 
 function createMockResponse() {
@@ -56,9 +56,9 @@ describe('GoogleController', () => {
     const controller = new GoogleController(google, messages, config);
     const response = createMockResponse();
 
-    controller.connect('localhost:5173', response);
+    controller.connect('localhost:5174', response);
 
-    const expectedOrigin = Buffer.from('http://localhost:5173', 'utf8').toString('base64url');
+    const expectedOrigin = Buffer.from('http://localhost:5174', 'utf8').toString('base64url');
     expect(response.cookie).toHaveBeenCalledWith(
       'temp_inbox_connect',
       expect.stringMatching(new RegExp(`\\.${expectedOrigin}$`)),
@@ -66,7 +66,7 @@ describe('GoogleController', () => {
     );
     expect(permissionPage).toHaveBeenCalledWith(
       expect.any(String),
-      'http://localhost:5173/api/google/callback',
+      'http://localhost:5174/api/google/callback',
     );
     expect(response.redirect).toHaveBeenCalledWith(expect.stringContaining('https://accounts.google.com/?state='));
   });
@@ -77,14 +77,14 @@ describe('GoogleController', () => {
     const { messages, clear } = createMessages();
     const controller = new GoogleController(google, messages, config);
     const response = createMockResponse();
-    const devOrigin = Buffer.from('http://localhost:5173', 'utf8').toString('base64url');
+    const devOrigin = Buffer.from('http://localhost:5174', 'utf8').toString('base64url');
 
     await controller.callback(response, `expected.${devOrigin}`, `x.${devOrigin}`, 'y');
 
     expect(connect).not.toHaveBeenCalled();
     expect(clear).not.toHaveBeenCalled();
     expect(response.clearCookie).toHaveBeenCalled();
-    expect(response.redirect).toHaveBeenCalledWith('http://localhost:5173/?connectProblem=expired');
+    expect(response.redirect).toHaveBeenCalledWith('http://localhost:5174/?connectProblem=expired');
   });
 
   it('connects, clears messages, and redirects back to the app origin when state matches', async () => {
@@ -93,13 +93,13 @@ describe('GoogleController', () => {
     const { messages, clear } = createMessages();
     const controller = new GoogleController(google, messages, config);
     const response = createMockResponse();
-    const apiOrigin = Buffer.from('http://localhost:3000', 'utf8').toString('base64url');
+    const apiOrigin = Buffer.from('http://localhost:7000', 'utf8').toString('base64url');
 
     await controller.callback(response, `abc.${apiOrigin}`, `abc.${apiOrigin}`, 'auth-code');
 
-    expect(connect).toHaveBeenCalledWith('auth-code', 'http://localhost:3000/api/google/callback');
+    expect(connect).toHaveBeenCalledWith('auth-code', 'http://localhost:7000/api/google/callback');
     expect(clear).toHaveBeenCalledOnce();
-    expect(response.redirect).toHaveBeenCalledWith('http://localhost:3000/');
+    expect(response.redirect).toHaveBeenCalledWith('http://localhost:7000/');
   });
 
   it('calls disconnect on GoogleAuthService and clears messages', async () => {

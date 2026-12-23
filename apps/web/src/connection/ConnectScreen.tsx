@@ -20,26 +20,26 @@ export function ConnectScreen({ problem }: ConnectScreenProps) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-6 py-12 text-foreground">
       <section className="hairline w-full max-w-md animate-[enter_260ms_cubic-bezier(0.22,1,0.36,1)_both] rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] sm:p-8 dark:shadow-none">
-        <div className="flex items-center gap-2 text-sm font-medium tracking-normal text-muted-foreground">
+        <div className="flex items-center gap-2 text-base font-semibold tracking-normal text-muted-foreground">
           <EnvelopeIcon className="size-4 text-primary-ink" />
           <span>Temp Inbox</span>
         </div>
 
-        <h1 className="mt-4 text-xl leading-[1.25] font-medium tracking-[-0.015em] text-card-foreground">
+        <h1 className="mt-4 text-2xl leading-[1.25] font-semibold tracking-[-0.015em] text-card-foreground">
           Connect your temp Gmail account
         </h1>
-        <p className="mt-2 text-sm leading-5 tracking-normal text-muted-foreground">
+        <p className="mt-2 text-base leading-6 tracking-normal text-muted-foreground">
           Temp Inbox gets read-only access. Use the separate account you made for it, not your main one.
         </p>
 
-        <dl className="hairline mt-5 divide-y divide-border rounded-lg border border-border bg-muted text-xs leading-4 tracking-[0.01em]">
+        <dl className="hairline mt-5 divide-y divide-border rounded-lg border border-border bg-muted text-sm leading-5">
           <div className="flex items-center justify-between gap-4 px-3.5 py-2.5">
             <dt className="text-muted-foreground">Permission</dt>
-            <dd className="font-mono text-foreground">gmail.readonly</dd>
+            <dd className="font-mono font-medium text-foreground">gmail.readonly</dd>
           </div>
           <div className="flex items-center justify-between gap-4 px-3.5 py-2.5">
             <dt className="text-muted-foreground">Token storage</dt>
-            <dd className="font-mono text-foreground">This computer only</dd>
+            <dd className="font-mono font-medium text-foreground">This computer only</dd>
           </div>
         </dl>
 
@@ -55,7 +55,7 @@ export function ConnectScreen({ problem }: ConnectScreenProps) {
 
         <a
           href="/api/google/connect"
-          className="pressable mt-6 inline-flex h-10 w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-95 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="pressable mt-6 inline-flex h-10 w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-95 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Connect Gmail
         </a>

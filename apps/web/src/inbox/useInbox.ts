@@ -50,11 +50,6 @@ export function useRefreshMessages() {
   };
 }
 
-/** The time of the last check. It changes on every check, so only use it in ConnectionBar. */
-export function useLastCheck() {
-  return useQuery({ ...messagesQuery, enabled: false, select: (response) => response.checkedAt });
-}
-
 export function useMessage(id: string | null) {
   return useQuery({
     queryKey: ['message', id],

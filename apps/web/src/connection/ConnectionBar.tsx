@@ -1,20 +1,17 @@
 import type { ConnectionState } from '@temp-inbox/shared';
 import { useState } from 'react';
-import { useLastCheck, useRefreshMessages } from '../inbox/useInbox';
-import { formatFullDateTime, formatRelativeTime } from '../shared/formatTime';
-import { AlertCircleIcon, EnvelopeIcon, RefreshIcon } from '../shared/Icons';
+import { useRefreshMessages } from '../inbox/useInbox';
+import { AlertCircleIcon, EnvelopeIcon } from '../shared/Icons';
 import { useDisconnect } from './useConnection';
 
 interface ConnectionBarProps {
   connection: Exclude<ConnectionState, 'not_connected'>;
   emailAddress: string | null;
-  now: number;
 }
 
-export function ConnectionBar({ connection, emailAddress, now }: ConnectionBarProps) {
+export function ConnectionBar({ connection, emailAddress }: ConnectionBarProps) {
   const [confirming, setConfirming] = useState(false);
   const disconnect = useDisconnect();
-  const { data: checkedAt } = useLastCheck();
   const { isFetching, refresh } = useRefreshMessages();
   const isConnected = connection === 'connected';
 
@@ -28,43 +25,34 @@ export function ConnectionBar({ connection, emailAddress, now }: ConnectionBarPr
         >
           <div className="flex shrink-0 items-center gap-2">
             <EnvelopeIcon className="size-4 shrink-0 text-muted-foreground" />
-            <span className="text-sm leading-none font-medium tracking-[-0.01em] text-card-foreground sm:text-base">
+            <span className="text-base leading-none font-semibold tracking-[-0.01em] text-card-foreground sm:text-lg">
               Temp Inbox
             </span>
           </div>
 
           {emailAddress && (
-            <div className="hairline flex w-full min-w-0 items-center gap-1.5 text-xs leading-4 text-muted-foreground sm:w-auto sm:gap-2 sm:border-l sm:border-border sm:pl-4 sm:text-sm sm:leading-5">
+            <div className="hairline flex w-full min-w-0 items-center gap-1.5 text-sm leading-5 text-muted-foreground sm:w-auto sm:gap-2 sm:border-l sm:border-border sm:pl-4">
               <span
                 aria-hidden="true"
                 className={`size-2 shrink-0 rounded-full transition-colors duration-200 ${
                   isConnected ? 'bg-[#16a34a] dark:bg-[#4cc38a]' : 'bg-amber-500 dark:bg-amber-400'
                 }`}
               />
-              <span className="truncate">{emailAddress}</span>
+              <span className="truncate font-medium">{emailAddress}</span>
             </div>
-          )}
-
-          {checkedAt && (
-            <span
-              title={formatFullDateTime(checkedAt)}
-              className="hidden shrink-0 text-xs leading-5 tracking-[0.01em] tabular-nums text-muted-foreground md:inline"
-            >
-              Checked {formatRelativeTime(checkedAt, now)}
-            </span>
           )}
         </div>
 
         <div className={`flex min-h-9 shrink-0 items-center gap-2 sm:min-h-8 ${confirming ? 'w-full justify-between sm:w-auto sm:justify-end' : ''}`}>
           {confirming ? (
             <div className="flex w-full animate-[enter_160ms_cubic-bezier(0.22,1,0.36,1)_both] items-center justify-between gap-2 sm:w-auto sm:justify-end">
-              <span className="mr-1 text-sm text-muted-foreground">Disconnect?</span>
+              <span className="mr-1 text-sm font-medium text-foreground">Disconnect?</span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   disabled={disconnect.isPending}
                   onClick={() => disconnect.mutate(undefined, { onSuccess: () => setConfirming(false) })}
-                  className="pressable inline-flex h-9 items-center rounded-lg bg-[#dc2626] px-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-[background-color,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#b91c1c] active:scale-[0.97] active:duration-75 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8 dark:bg-[#e5484d] dark:hover:bg-[#dc2626]"
+                  className="pressable inline-flex h-9 items-center rounded-lg bg-[#dc2626] px-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-[background-color,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#b91c1c] active:scale-[0.97] active:duration-75 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8 dark:bg-[#e5484d] dark:hover:bg-[#dc2626]"
                 >
                   {disconnect.isPending ? 'Disconnecting' : 'Confirm'}
                 </button>
@@ -85,11 +73,9 @@ export function ConnectionBar({ connection, emailAddress, now }: ConnectionBarPr
                   type="button"
                   onClick={refresh}
                   disabled={isFetching}
-                  aria-label="Refresh inbox"
-                  title="Refresh inbox"
-                  className="pressable hairline inline-flex size-9 items-center justify-center rounded-lg border border-input bg-secondary text-secondary-foreground transition-[background-color,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.97] active:duration-75 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-8"
+                  className="pressable hairline inline-flex h-9 items-center rounded-lg border border-input bg-secondary px-3 text-sm font-medium text-secondary-foreground transition-[background-color,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.97] active:duration-75 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-8"
                 >
-                  <RefreshIcon className={`size-4 ${isFetching ? 'animate-spin' : ''}`} />
+                  Refresh
                 </button>
               )}
               <button

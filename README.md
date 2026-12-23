@@ -54,7 +54,7 @@ A fast, privacy-first temporary Gmail inbox and disposable address generator. Tu
    - Enable the **Gmail API**.
    - Configure the OAuth consent screen (External / Testing mode, or Internal/Personal mode with your temp Gmail added as a test user).
    - Create an **OAuth client ID** of type **Web application** and add Authorized redirect URI:
-     - Local: `http://localhost:3000/api/google/callback`
+     - Local: `http://localhost:7000/api/google/callback`
      - Vercel (if deploying): `https://<your-project>.vercel.app/api/google/callback`
 
 ---
@@ -72,7 +72,7 @@ A fast, privacy-first temporary Gmail inbox and disposable address generator. Tu
    ```env
    GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
    GOOGLE_CLIENT_SECRET=your-client-secret
-   PORT=3000
+   PORT=7000
    ```
    Never commit `.env` or `.data/`.
 
@@ -81,14 +81,14 @@ A fast, privacy-first temporary Gmail inbox and disposable address generator. Tu
    npm run build
    npm start
    ```
-   Open [http://localhost:3000](http://localhost:3000).
+   Open [http://localhost:7000](http://localhost:7000).
 
 4. **Run in development mode (hot reload)**
    ```sh
    npm run dev
    ```
-   - Web UI: [http://localhost:5173](http://localhost:5173)
-   - API: [http://localhost:3000](http://localhost:3000)
+   - Web UI: [http://localhost:5174](http://localhost:5174)
+   - API: [http://localhost:7000](http://localhost:7000)
 
 ---
 
@@ -98,7 +98,7 @@ A fast, privacy-first temporary Gmail inbox and disposable address generator. Tu
 | --- | --- | --- |
 | `GOOGLE_CLIENT_ID` | Yes | Google Cloud OAuth 2.0 client ID |
 | `GOOGLE_CLIENT_SECRET` | Yes | Google Cloud OAuth 2.0 client secret |
-| `PORT` | No | Local API port (defaults to `3000`) |
+| `PORT` | No | Local API port (defaults to `7000`) |
 | `SESSION_SECRET` | Vercel only | Random string (16+ chars) used to encrypt session cookies on Vercel |
 | `PUBLIC_URL` | Optional | Canonical deployment URL (e.g. `https://your-app.vercel.app`) |
 | `OWN_DOMAIN` | Optional | Custom domain for Cloudflare Email Routing aliases |
@@ -123,7 +123,7 @@ Expired own-domain addresses are automatically blocked via Cloudflare rules and 
 
 ## Troubleshooting
 
-- **`redirect_uri_mismatch`**: Confirm the Authorized redirect URI in Google Cloud Console matches the exact URL (`http://localhost:3000/api/google/callback` locally, or `https://<your-app>.vercel.app/api/google/callback` on Vercel).
-- **`This API only answers Temp Inbox itself`**: Open the app via `http://localhost:3000` (or `http://localhost:5173` in dev), not `127.0.0.1`.
+- **`redirect_uri_mismatch`**: Confirm the Authorized redirect URI in Google Cloud Console matches the exact URL (`http://localhost:7000/api/google/callback` locally, or `https://<your-app>.vercel.app/api/google/callback` on Vercel).
+- **`This API only answers Temp Inbox itself`**: Open the app via `http://localhost:7000` (or `http://localhost:5174` in dev), not `127.0.0.1`.
 - **Waiting for mail indefinitely**: Verify the sender didn't strip `+tag` aliases (check **Other mail**), or check Gmail's Spam folder (surfaced automatically with a `Spam` badge).
 - **`invalid_client`**: Double-check `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then restart the server.

@@ -97,16 +97,16 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
   return (
     <section className="hairline rounded-xl border border-border bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5 sm:py-4 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-        <h2 className="text-sm font-medium text-card-foreground">New address</h2>
+        <h2 className="text-base font-semibold text-card-foreground">New address</h2>
 
         <fieldset className="hairline flex h-11 w-full items-center gap-1 rounded-lg border border-border bg-muted p-1 sm:inline-flex sm:h-9 sm:w-auto">
           <legend className="sr-only">Address type</legend>
           {canUseDots && (
             <label
-              className={`pressable inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded px-3 text-xs font-medium tracking-[0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring sm:h-7 sm:flex-none ${
+              className={`pressable inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded px-3 text-sm transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring sm:h-7 sm:flex-none ${
                 effectiveType === 'dots'
-                  ? 'bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'bg-card font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none'
+                  : 'font-medium text-muted-foreground hover:text-foreground'
               }`}
             >
               <input
@@ -121,10 +121,10 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
             </label>
           )}
           <label
-            className={`pressable inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded px-3 text-xs font-medium tracking-[0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring sm:h-7 sm:flex-none ${
+            className={`pressable inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded px-3 text-sm transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring sm:h-7 sm:flex-none ${
               effectiveType === 'tag'
-                ? 'bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none'
-                : 'text-muted-foreground hover:text-foreground'
+                ? 'bg-card font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none'
+                : 'font-medium text-muted-foreground hover:text-foreground'
             }`}
           >
             <input
@@ -139,10 +139,10 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
           </label>
           {ownDomain && (
             <label
-              className={`pressable inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded px-3 text-xs font-medium tracking-[0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring sm:h-7 sm:flex-none ${
+              className={`pressable inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded px-3 text-sm transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring sm:h-7 sm:flex-none ${
                 effectiveType === 'domain'
-                  ? 'bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'bg-card font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none'
+                  : 'font-medium text-muted-foreground hover:text-foreground'
               }`}
             >
               <input
@@ -161,7 +161,7 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
 
       <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
-          <label htmlFor="address-for" className="block text-xs font-medium text-muted-foreground">
+          <label htmlFor="address-for" className="block text-sm font-medium text-muted-foreground">
             For
           </label>
           <input
@@ -175,7 +175,7 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
         </div>
 
         <div className="w-full sm:w-36">
-          <label htmlFor="address-expiry" className="block text-xs font-medium text-muted-foreground">
+          <label htmlFor="address-expiry" className="block text-sm font-medium text-muted-foreground">
             Keep for
           </label>
           <select
@@ -195,7 +195,7 @@ export function AddressGenerator({ emailAddress, ownDomain, usedAddresses, onGen
         <button
           type="button"
           onClick={handleGenerate}
-          className="pressable inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-95 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-9 sm:w-48"
+          className="pressable inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-95 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-9 sm:w-48"
         >
           {justCopied ? <CheckIcon className="size-4 shrink-0" /> : <PlusIcon className="size-4 shrink-0" />}
           <span>{justCopied ? 'Copied' : 'Generate and copy'}</span>

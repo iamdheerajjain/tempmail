@@ -36,10 +36,10 @@ export function MessageList({
       {selectedAddress && !search && (
         <div className="hairline flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border p-4 sm:px-5">
           <div className="min-w-0 flex-1">
-            <p className="truncate font-mono text-sm leading-5 font-medium text-foreground">
+            <p className="truncate font-mono text-base leading-6 font-semibold text-foreground">
               {selectedAddress.address}
             </p>
-            <p className="mt-1 text-xs leading-4 tracking-[0.01em] text-muted-foreground">
+            <p className="mt-1 text-sm leading-5 text-muted-foreground">
               {selectedAddress.label ? `For ${selectedAddress.label} · ` : ''}
               {selectedAddress.expiresAt === null
                 ? 'Never expires'
@@ -88,14 +88,14 @@ export function MessageList({
                   className="inline-block size-4 animate-spin rounded-full border-2 border-input border-t-primary"
                 />
               </div>
-              <p className="mt-3 text-sm font-medium text-foreground">
+              <p className="mt-3 text-base font-semibold text-foreground">
                 Waiting for mail
               </p>
-              <p className="mt-1 max-w-full truncate font-mono text-xs text-muted-foreground">
+              <p className="mt-1 max-w-full truncate font-mono text-sm text-muted-foreground">
                 {selectedAddress.address}
               </p>
               {isWaitingLong && (
-                <p className="mt-3 max-w-sm text-xs leading-5 text-muted-foreground">
+                <p className="mt-3 max-w-sm text-sm leading-5 text-muted-foreground">
                   Nothing yet? Ask the site to send it again, look in Other mail, or try another address type.
                 </p>
               )}
@@ -105,10 +105,10 @@ export function MessageList({
               <div className="hairline flex size-10 items-center justify-center rounded-xl border border-border bg-muted text-muted-foreground">
                 <EnvelopeIcon className="size-4" />
               </div>
-              <p className="mt-3 text-sm font-medium text-foreground">
+              <p className="mt-3 text-base font-semibold text-foreground">
                 {!hasAnyAddress ? 'Generate an address to start' : 'No emails in the last 24 hours'}
               </p>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {!hasAnyAddress
                   ? 'Create a temporary address above and paste it into any sign-up form'
                   : 'New messages will appear here automatically'}

@@ -7,7 +7,7 @@ export const PROJECT_ROOT = resolve(import.meta.dirname, '../../..');
 export const TOKEN_FILE = join(PROJECT_ROOT, '.data', 'google-token.json');
 export const WEB_BUILD_DIR = join(PROJECT_ROOT, 'apps', 'web', 'dist');
 
-export const WEB_DEV_PORT = 5173;
+export const WEB_DEV_PORT = 5174;
 export const APP_CONFIG = Symbol('APP_CONFIG');
 
 // An empty line such as "OWN_DOMAIN=" in .env means "not set".
@@ -21,7 +21,7 @@ const configSchema = z
   .object({
     GOOGLE_CLIENT_ID: z.string().trim().min(1),
     GOOGLE_CLIENT_SECRET: z.string().trim().min(1),
-    PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+    PORT: z.coerce.number().int().min(1).max(65535).default(7000),
     OWN_DOMAIN: optionalText.transform((value) => value?.toLowerCase()),
     CLOUDFLARE_ZONE_ID: optionalText,
     CLOUDFLARE_API_TOKEN: optionalText,

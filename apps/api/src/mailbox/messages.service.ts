@@ -28,7 +28,7 @@ export class MessagesService {
       .filter((message) => message !== null)
       .sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))
       .map(toSummary);
-    return { messages, checkedAt: new Date(this.checkedAt).toISOString() };
+    return { messages };
   }
 
   async get(id: string): Promise<MessageDetail> {

@@ -42,8 +42,6 @@ export interface MessageDetail extends MessageSummary {
 export interface MessagesResponse {
   /** Newest first. */
   messages: MessageSummary[];
-  /** When Gmail was last checked. ISO 8601 in UTC. */
-  checkedAt: string;
 }
 
 /** Phase 7 only. */

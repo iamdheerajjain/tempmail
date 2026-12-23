@@ -218,7 +218,7 @@ function Workspace({ status, now }: WorkspaceProps) {
           </div>
           <a
             href="/api/google/connect"
-            className="pressable inline-flex h-8 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-95 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="pressable inline-flex h-8 items-center rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-[filter,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-95 active:scale-[0.97] active:duration-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Connect again
           </a>
@@ -348,7 +348,7 @@ export function App() {
 
   return (
     <div className="min-h-dvh bg-background text-foreground desktop:flex desktop:h-dvh desktop:flex-col desktop:overflow-hidden">
-      <ConnectionBar connection={data.connection} emailAddress={data.emailAddress} now={now} />
+      <ConnectionBar connection={data.connection} emailAddress={data.emailAddress} />
       <Workspace status={data} now={now} />
     </div>
   );

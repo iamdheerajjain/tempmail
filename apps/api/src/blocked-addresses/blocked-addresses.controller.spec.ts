@@ -7,14 +7,14 @@ import type { CloudflareService } from './cloudflare.service.js';
 const baseConfig: AppConfig = {
   GOOGLE_CLIENT_ID: 'id',
   GOOGLE_CLIENT_SECRET: 'secret',
-  PORT: 3000,
+  PORT: 7000,
   OWN_DOMAIN: 'example.com',
   CLOUDFLARE_ZONE_ID: 'zone',
   CLOUDFLARE_API_TOKEN: 'token',
   PUBLIC_URL: undefined,
   SESSION_SECRET: undefined,
   IS_VERCEL: false,
-  ALLOWED_HOSTS: ['localhost:3000', 'localhost:5173'],
+  ALLOWED_HOSTS: ['localhost:7000', 'localhost:5174'],
 };
 
 describe('BlockedAddressesController', () => {
